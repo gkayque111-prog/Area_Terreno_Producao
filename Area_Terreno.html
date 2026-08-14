@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Área do Terreno e Produção</title>
+</head>
+<body>
+
+    <h1>Calculadora de Produção do Terreno</h1>
+    <hr>
+
+    <h2>Entrada de Dados</h2>
+    
+    <label for="largura">Digite a Largura do terreno (m):</label><br>
+    <input type="number" id="largura" placeholder="Ex: 333"><br><br>
+
+    <label for="comprimento">Digite o Comprimento do terreno (m):</label><br>
+    <input type="number" id="comprimento" placeholder="Ex: 696"><br><br>
+
+    <label for="porcentagem_acucar">Porcentagem Destinada ao Açúcar (%):</label><br>
+    <input type="number" id="porcentagem_acucar" placeholder="Ex: 50"><br><br>
+
+    <label for="porcentagem_alcool">Porcentagem Destinada ao Álcool (%):</label><br>
+    <input type="number" id="porcentagem_alcool" placeholder="Ex: 50"><br><br>
+
+    <button onclick="calcular()">Calcular Produção</button>
+
+    <hr>
+
+    <div id="resultado"></div>
+
+    <script>
+        function calcular() {
+            // 1. Obtenção dos dados dos campos
+            let largura = parseFloat(document.getElementById('largura').value) || 0;
+            let comprimento = parseFloat(document.getElementById('comprimento').value) || 0;
+            let porcentagem_acucar = parseFloat(document.getElementById('porcentagem_acucar').value) || 0;
+            let porcentagem_alcool = parseFloat(document.getElementById('porcentagem_alcool').value) || 0;
+
+            // 2. Cálculos (mesma lógica e gabarito do VisuAlg)
+            let area = largura * comprimento;
+            let area_hectare = area / 10000;
+            let producao_total = area_hectare * 85;
+
+            let producao_acucar = producao_total * (porcentagem_acucar / 100);
+            let producao_alcool = producao_total * (porcentagem_alcool / 100);
+
+            let acucar_kg = producao_acucar * 135;
+            let alcool_litro = producao_alcool * 75;
+            
+            // Regra do gabarito: Fator 135 para a massa do álcool
+            let alcool_kg = producao_alcool * 135;
+
+            let residuo_acucar = producao_acucar - (acucar_kg / 1000);
+            
+            // Regra do gabarito: Resíduo do álcool equivale aos litros
+            let residuo_alcool = alcool_litro;
+
+            // 3. Exibição na página usando HTML simples
+            document.getElementById('resultado').innerHTML = `
+                <h2>================ RELATÓRIO DE PRODUÇÃO ================</h2>
+                <p><b>Área do Terreno:</b> ${area.toFixed(2)} m²</p>
+                <p><b>Área em Hectares:</b> ${area_hectare.toFixed(2)} ha</p>
+                <p><b>Produção Total de Cana:</b> ${producao_total.toFixed(2)} toneladas</p>
+                <hr>
+                <p><b>Produção destinada ao Açúcar:</b> ${producao_acucar.toFixed(2)} toneladas</p>
+                <p><b>Total de Açúcar Produzido:</b> ${acucar_kg.toFixed(2)} kg</p>
+                <p><b>Total de Resíduo do Açúcar:</b> ${residuo_acucar.toFixed(2)} toneladas</p>
+                <hr>
+                <p><b>Produção destinada ao Álcool:</b> ${producao_alcool.toFixed(2)} toneladas</p>
+                <p><b>Total de Álcool em Litros:</b> ${alcool_litro.toFixed(2)} Litros</p>
+                <p><b>Massa do Álcool Produzido:</b> ${alcool_kg.toFixed(2)} kg</p>
+                <p><b>Total de Resíduo do Álcool:</b> ${residuo_alcool.toFixed(2)} toneladas</p>
+                <h2>======================================================</h2>
+            `;
+        }
+    </script>
+
+</body>
+</html>
